@@ -1,0 +1,41 @@
+{
+  "skill_name": "bilibili-api",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我使用B站评论接口获取该用户动态下的全部评论，用户UID是12345，给我完整的Python代码",
+      "expected_output": "完整的Python代码，包含：1)获取用户动态列表 2)从动态中提取评论区oid和type 3)遍历所有动态获取评论 4)正确的鉴权处理",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "通过用户UID获取该用户的全部投稿视频列表，需要完整的Python代码，UID是53456",
+      "expected_output": "完整的Python代码，使用 /x/space/wbi/arc/search 接口，包含Wbi签名实现，翻页逻辑，返回所有视频的标题、播放量等信息",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我想通过用户id批量监控该用户的全部动态和视频，有新动态或新视频时提醒我，用户UID列表是[12345, 67890, 11111]",
+      "expected_output": "完整的监控脚本，包含：1)定时轮询用户动态和投稿 2)记录已知状态用于对比 3)检测新内容并通知 4)合理的请求频率控制",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我抓到一个B站请求，URL是 https://api.bilibili.com/x/v2/reply/wbi/main?oid=114514&type=1&mode=3&w_rid=abc123&wts=1700000000，帮我分析这个请求是干什么的，每个参数是什么意思",
+      "expected_output": "准确识别为Wbi签名的评论列表接口，逐个解释参数含义：oid=视频avid, type=1为视频评论区, mode=3为热门排序, w_rid和wts为Wbi签名参数",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "帮我写一个Python脚本，输入BV号后自动下载该视频的所有弹幕并保存为CSV文件，包含弹幕内容、发送时间、弹幕类型",
+      "expected_output": "完整Python脚本：1)通过BV号获取视频cid 2)请求弹幕XML接口 3)解析XML提取弹幕信息 4)写入CSV文件",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "B站的wbi签名机制是怎么工作的？我调用用户信息接口一直返回-403，怎么解决？",
+      "expected_output": "清晰解释Wbi签名完整流程（获取密钥→生成mixin_key→计算w_rid），给出可运行的Python代码示例，并说明密钥每日刷新、需要缓存等注意事项",
+      "files": []
+    }
+  ]
+}
